@@ -1,0 +1,468 @@
+{
+  "categories": [
+    {
+      "id": "noodles",
+      "label": "ອາຫານເສັ້ນ"
+    },
+    {
+      "id": "alcohol",
+      "label": "ເບຍ & ເຫຼົ້າ"
+    },
+    {
+      "id": "drinks",
+      "label": "ນ້ຳ & ຊາ/ກາເຟ"
+    },
+    {
+      "id": "custom",
+      "label": "ຕາມສັ່ງ"
+    },
+    {
+      "id": "cat-5d1d51",
+      "label": "ປະເພດປິ້ງ"
+    }
+  ],
+  "menu": [
+    {
+      "id": "pho-small",
+      "name": "ເຝີ ຖ້ວຍນ້ອຍ",
+      "aliases": [
+        "ເຝີນ້ອຍ",
+        "ເຝີຖ້ວຍນ້ອຍ",
+        "ເຝີ ນ້ອຍ",
+        "ເຝີທຳມະດາ"
+      ],
+      "category": "noodles",
+      "price": 50000,
+      "imageUrl": "/src/assets/images/dish_pho_lao_1797487243532.jpg",
+      "translations": {
+        "en": "Small Pho"
+      }
+    },
+    {
+      "id": "pho-large",
+      "name": "ເຝີ ຖ້ວຍໃຫຍ່",
+      "aliases": [
+        "ເຝີໃຫຍ່",
+        "ເຝີຖ້ວຍໃຫຍ່",
+        "ເຝີພິເສດ"
+      ],
+      "category": "noodles",
+      "price": 65000,
+      "imageUrl": "/src/assets/images/dish_pho_lao_1797487243532.jpg",
+      "translations": {
+        "en": "Large Pho"
+      }
+    },
+    {
+      "id": "khao-piak-chicken",
+      "name": "ເຂົ້າປຽກໄກ່",
+      "aliases": [
+        "ເຂົ້າປຽກ",
+        "ເຂົ້າປຽກເສັ້ນ",
+        "ເຂົ້າປຽກໄກ່"
+      ],
+      "category": "noodles",
+      "price": 50000,
+      "imageUrl": "/src/assets/images/dish_khao_piak_1797487241175.jpg",
+      "translations": {
+        "en": "Chicken Rice Noodle Soup"
+      }
+    },
+    {
+      "id": "khao-piak-pork",
+      "name": "ເຂົ້າປຽກໝູກອບ/ກະດູກຂ້າງ",
+      "aliases": [
+        "ເຂົ້າປຽກໝູ",
+        "ເຂົ້າປຽກກະດູກໝູ"
+      ],
+      "category": "noodles",
+      "price": 55000,
+      "imageUrl": "/src/assets/images/dish_khao_piak_1797487241175.jpg",
+      "translations": {
+        "en": "Crispy Pork & Spare Ribs Rice Noodle Soup"
+      }
+    },
+    {
+      "id": "mee-hon",
+      "name": "ໝີ່ຮ້ອນ",
+      "aliases": [
+        "ໝີ່ຮ້ອນ",
+        "ຜັດໝີ່ຮ້ອນ",
+        "ໝີ່ຂົ້ວ"
+      ],
+      "category": "noodles",
+      "price": 50000,
+      "imageUrl": "/src/assets/images/dish_mee_jin_1797487243569.jpg",
+      "translations": {
+        "en": "Hot Stir-Fried Noodles"
+      }
+    },
+    {
+      "id": "mee-jin",
+      "name": "ຕົ້ມໝີ່ຈີນ",
+      "aliases": [
+        "ໝີ່ຈີນ",
+        "ໝີ່ຈິນ",
+        "ຕົ້ມໝີ່ຈິນ",
+        "ໜີ່ຈີນ",
+        "ໝີ່ມ່າລ່າ"
+      ],
+      "category": "noodles",
+      "price": 55000,
+      "imageUrl": "/src/assets/images/dish_mee_jin_1797487243569.jpg",
+      "translations": {
+        "en": "Chinese Noodle Soup"
+      }
+    },
+    {
+      "id": "ping-jin",
+      "name": "ປິ້ງຈິນ (ປີ້ງຊີ້ນ)",
+      "aliases": [
+        "ປິ້ງຈິນ",
+        "ປີ້ງຊີ້ນ",
+        "ປິ້ງຊິ້ນ",
+        "ຊີ້ນປີ້ງ"
+      ],
+      "category": "custom",
+      "price": 25000,
+      "imageUrl": "/src/assets/images/dish_ping_jin_1797490560650.jpg",
+      "translations": {
+        "en": "Grilled Beef"
+      }
+    },
+    {
+      "id": "beerlao-large",
+      "name": "ເບຍລາວ (ແກ້ວໃຫຍ່)",
+      "aliases": [
+        "ເບຍລາວ",
+        "ເບຍໃຫຍ່",
+        "ເບຍແກ້ວໃຫຍ່"
+      ],
+      "category": "alcohol",
+      "price": 30000,
+      "imageUrl": "/src/assets/images/dish_cold_drinks_1797487240384.jpg",
+      "translations": {
+        "en": "Beerlao (Large Bottle)"
+      }
+    },
+    {
+      "id": "beerlao-can",
+      "name": "ເບຍປ້ອງລາວ",
+      "aliases": [
+        "ເບຍປ້ອງລາວ",
+        "ເບຍລາວປ໋ອງ",
+        "ເບຍປ໋ອງລາວ"
+      ],
+      "category": "alcohol",
+      "price": 20000,
+      "imageUrl": "/src/assets/images/dish_beer_cans_1797490557778.jpg",
+      "translations": {
+        "en": "Beerlao (Can)"
+      }
+    },
+    {
+      "id": "beer-chang-can",
+      "name": "ເບຍປ້ອງຊ້າງ",
+      "aliases": [
+        "ເບຍປ້ອງຊ້າງ",
+        "ເບຍຊ້າງ",
+        "ເບຍຊ້າງປ໋ອງ"
+      ],
+      "category": "alcohol",
+      "price": 20000,
+      "imageUrl": "/src/assets/images/dish_beer_cans_1797490557778.jpg",
+      "translations": {
+        "en": "Chang Beer (Can)"
+      }
+    },
+    {
+      "id": "beer-heineken",
+      "name": "ເບຍຮາຍນີເກັນ",
+      "aliases": [
+        "ເບຍຮາຍນີເກັນ",
+        "ໄຮເນເກັນ",
+        "ເບຍໄຮເນເກັນ"
+      ],
+      "category": "alcohol",
+      "price": 30000,
+      "imageUrl": "/src/assets/images/dish_beer_cans_1797490557778.jpg",
+      "translations": {
+        "en": "Heineken Beer"
+      }
+    },
+    {
+      "id": "lao-whisky-set",
+      "name": "ເຫຼົ້າ (ຊຸດນ້ອຍ/ແບນ)",
+      "aliases": [
+        "ເຫຼົ້າ",
+        "ເຫລົ້າ",
+        "ເຫຼົ້າຂາວ",
+        "ເຫຼົ້າສີ"
+      ],
+      "category": "alcohol",
+      "price": 60000,
+      "imageUrl": "/src/assets/images/dish_cold_drinks_1797487240384.jpg",
+      "translations": {
+        "en": "Lao Whisky (Small Flask Set)"
+      }
+    },
+    {
+      "id": "fruit-smoothie-mix",
+      "name": "ປັ້ນໝາກໄມ້ລວມ",
+      "aliases": [
+        "ປັ້ນໝາກໄມ້ລວມ",
+        "ປັ່ນໝາກໄມ້ລວມ",
+        "ໝາກໄມ້ປັ່ນ"
+      ],
+      "category": "drinks",
+      "price": 25000,
+      "imageUrl": "/src/assets/images/dish_fruit_smoothie_1797490560703.jpg",
+      "translations": {
+        "en": "Mixed Fruit Smoothie"
+      }
+    },
+    {
+      "id": "bean-smoothie",
+      "name": "ປັ້ນຖົ່ວໄປ",
+      "aliases": [
+        "ປັ້ນຖົ່ວໄປ",
+        "ປັ່ນຖົ່ວ",
+        "ຖົ່ວຂຽວປັ່ນ",
+        "ປັ່ນຖົ່ວຂຽວ"
+      ],
+      "category": "drinks",
+      "price": 25000,
+      "imageUrl": "/src/assets/images/dish_bean_smoothie_1797490559355.jpg",
+      "translations": {
+        "en": "Mung Bean Smoothie"
+      }
+    },
+    {
+      "id": "water-bottle",
+      "name": "ນ້ຳດື່ມ",
+      "aliases": [
+        "ນ້ຳ",
+        "ນ້ຳດື່ມ",
+        "ນ້ຳກ້ອນ"
+      ],
+      "category": "drinks",
+      "price": 10000,
+      "imageUrl": "/src/assets/images/dish_drinking_water_1797500081826.jpg",
+      "translations": {
+        "en": "Drinking Water"
+      }
+    },
+    {
+      "id": "soft-drink",
+      "name": "ນ້ຳອັດລົມ / ເປັບຊີ",
+      "aliases": [
+        "ນ້ຳຫວານ",
+        "ເປັບຊີ",
+        "ໂຄກ",
+        "ສະຕິງ",
+        "ນ້ຳອັດລົມ"
+      ],
+      "category": "drinks",
+      "price": 15000,
+      "imageUrl": "/src/assets/images/dish_cold_drinks_1797487240384.jpg",
+      "translations": {
+        "en": "Soft Drink / Pepsi"
+      }
+    },
+    {
+      "id": "iced-tea-coffee",
+      "name": "ຊາເຢັນ / ກາເຟເຢັນ",
+      "aliases": [
+        "ຊາເຢັນ",
+        "ກາເຟ",
+        "ກາເຟເຢັນ",
+        "ໂອລ້ຽງ"
+      ],
+      "category": "drinks",
+      "price": 25000,
+      "imageUrl": "/src/assets/images/dish_cold_drinks_1797487240384.jpg",
+      "translations": {
+        "en": "Iced Tea / Iced Coffee"
+      }
+    },
+    {
+      "id": "menu-1134cc08",
+      "name": "ເຂົ້າໝູກອບ",
+      "aliases": [
+        "ເຂົ້າໝູກອບ"
+      ],
+      "category": "custom",
+      "price": 50000,
+      "imageUrl": "/src/assets/images/dish_crispy_pork_rice_1797500081589.jpg",
+      "translations": {
+        "en": "Crispy Pork over Rice"
+      }
+    }
+  ],
+  "tables": [
+    {
+      "tableId": "T1",
+      "label": "ໂຕະ 1",
+      "items": [],
+      "updatedAt": "2026-12-23T06:17:59.504Z"
+    },
+    {
+      "tableId": "T2",
+      "label": "ໂຕະ 2",
+      "items": [],
+      "updatedAt": "2026-12-23T06:17:59.526Z"
+    },
+    {
+      "tableId": "T3",
+      "label": "ໂຕະ 3",
+      "items": [],
+      "updatedAt": "2026-12-23T06:17:59.526Z"
+    },
+    {
+      "tableId": "T4",
+      "label": "ໂຕະ 4",
+      "items": [],
+      "updatedAt": "2026-12-17T08:34:41.139Z"
+    },
+    {
+      "tableId": "T5",
+      "label": "ໂຕະ 5",
+      "items": [],
+      "updatedAt": "2026-12-23T03:23:02.946Z"
+    },
+    {
+      "tableId": "T6",
+      "label": "ໂຕະ 6",
+      "items": [],
+      "updatedAt": "2026-12-17T08:34:41.139Z"
+    },
+    {
+      "tableId": "T7",
+      "label": "ໂຕະ 7",
+      "items": [],
+      "updatedAt": "2026-12-17T08:34:41.139Z"
+    },
+    {
+      "tableId": "T8",
+      "label": "ໂຕະ 8",
+      "items": [],
+      "updatedAt": "2026-12-17T08:34:41.139Z"
+    },
+    {
+      "tableId": "TAKEAWAY",
+      "label": "ຊື້ກັບບ້ານ",
+      "items": [],
+      "updatedAt": "2026-12-17T08:34:41.139Z"
+    }
+  ],
+  "debts": [
+    {
+      "id": "dbt-10a0c60a",
+      "debtNumber": "DBT-2001",
+      "tableId": "T5",
+      "tableLabel": "ໂຕະ 5",
+      "customerName": "ທ້າວນ້ອຍ",
+      "items": [
+        {
+          "id": "oi-cc19dd48",
+          "menuItemId": "menu-1134cc08",
+          "name": "ເຂົ້າໝູກອບ",
+          "unitPrice": 50000,
+          "quantity": 1
+        },
+        {
+          "id": "oi-95fa6bf2",
+          "menuItemId": "water-bottle",
+          "name": "ນ້ຳດື່ມ",
+          "unitPrice": 10000,
+          "quantity": 1
+        }
+      ],
+      "totalAmount": 60000,
+      "createdAt": "2026-12-17T08:50:41.621Z",
+      "status": "unpaid"
+    }
+  ],
+  "transfers": [],
+  "receipts": [],
+  "settings": {
+    "shopName": "Mini Hot Pot Shop",
+    "shopLogoDataUrl": "/src/assets/images/shop_logo_emblem_1797500080699.jpg",
+    "assistantName": "ເຄົາເຕີ້",
+    "assistantVoice": "Kore",
+    "assistantReplyLanguage": "lo-LA",
+    "menuDisplayLanguage": "lo",
+    "billDisplayLanguage": "lo",
+    "defaultDiscountType": "PERCENT",
+    "defaultDiscountValue": 0,
+    "requireWakeWord": false,
+    "voiceSpeakReply": true,
+    "autoQuotaSaver": false,
+    "webhookSecret": "shop-pos-2026",
+    "qrProfiles": [
+      {
+        "id": "qr-bcel",
+        "bank": "BCEL",
+        "accountName": "ຮ້ານເຝີ-ເຂົ້າປຽກ ແມ່ ແລະ ລູກ",
+        "accountNumber": "010-12-00-XXXX88-001",
+        "qrImageDataUrl": "",
+        "enabled": true
+      },
+      {
+        "id": "qr-ldb",
+        "bank": "LDB",
+        "accountName": "ຮ້ານເຝີ-ເຂົ້າປຽກ ແມ່ ແລະ ລູກ",
+        "accountNumber": "030-10-00-XXXX99-002",
+        "qrImageDataUrl": "",
+        "enabled": true
+      }
+    ]
+  },
+  "customerDisplay": {
+    "activeTableId": "T3",
+    "activeTableLabel": "ໂຕະ 3",
+    "items": [
+      {
+        "id": "oi-3e0a6150",
+        "menuItemId": "mee-jin",
+        "name": "ຕົ້ມໝີ່ຈີນ",
+        "unitPrice": 55000,
+        "quantity": 1,
+        "translations": {
+          "en": "Chinese Noodle Soup"
+        }
+      }
+    ],
+    "totalAmount": 55000,
+    "selectedBank": "BCEL",
+    "latestPayment": null,
+    "updatedAt": "2026-12-23T06:17:59.526Z",
+    "subtotalAmount": 55000,
+    "discountAmount": 0,
+    "prepaidAmount": 0,
+    "prepaidNotes": []
+  },
+  "license": {
+    "installed": true,
+    "requireInstallGate": true,
+    "isPermanent": true,
+    "deviceId": "DEV-FE5D-97AA",
+    "creatorPasscodeHash": "91e0631ec2db1b3455c6a0eb0a0a28ece49fd8c7a401eb25d0b27b2abe8aa799",
+    "totalDays": 30,
+    "startDateIso": "2026-12-17T09:16:52.194Z",
+    "lastSeenTimestamp": 1798006665411,
+    "simulatedDayOffset": 0,
+    "clockTampered": false,
+    "warningMode": "interval",
+    "intervalDays": 10,
+    "maxWarnings": 3,
+    "specificWarningDays": [
+      20,
+      25
+    ],
+    "dismissedWarningDays": []
+  },
+  "usedReferenceIds": [],
+  "receiptCounter": 1001,
+  "debtCounter": 2002
+}

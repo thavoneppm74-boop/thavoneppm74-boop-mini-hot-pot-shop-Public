@@ -1,0 +1,6 @@
+{
+  "name": "ເຄົາເຕີ້ POS — ຮ້ານເຝີ & ເຂົ້າປຽກ",
+  "description": "ລະບົບຂາຍໜ້າຮ້ານເຂົ້າປຽກ ເຝີ ໝີ່ຮ້ອນ ເຄື່ອງດື່ມ ພ້ອມຄຳສັ່ງສຽງພາສາລາວ ແລະ ແຈ້ງເຕືອນໂອນເງິນ QR ແບບລຽວທາມ.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

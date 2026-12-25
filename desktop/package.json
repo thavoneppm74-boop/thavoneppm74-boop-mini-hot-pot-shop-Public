@@ -1,0 +1,16 @@
+{
+  "name": "mini-hot-pot-shop-desktop",
+  "productName": "Mini Hot Pot Shop",
+  "version": "1.0.0",
+  "description": "Mini Hot Pot Shop — Windows Desktop POS Application",
+  "main": "electron/main.cjs",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --config electron-builder.yml --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12"
+  }
+}

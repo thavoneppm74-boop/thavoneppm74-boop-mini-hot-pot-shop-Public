@@ -1,0 +1,56 @@
+appId: com.minihotpotshop.pos
+productName: Mini Hot Pot Shop
+copyright: Copyright (c) 2026 Mini Hot Pot Shop
+
+directories:
+  app: .
+  buildResources: ../build
+  output: ../release
+
+files:
+  - electron/**/*
+  - dist/**/*
+  - dist-server/**/*
+  - default-backend.json
+  - package.json
+  - "!**/.env"
+  - "!**/.env.*"
+  - "!**/data/**"
+  - "!**/*.pem"
+  - "!**/*.key"
+  - "!**/*.log"
+  - "!**/*.map"
+
+extraResources:
+  - from: ../build/icon.ico
+    to: icon.ico
+
+asar: true
+asarUnpack:
+  - dist-server/**/*
+  - dist/**/*
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: ../build/icon.ico
+  artifactName: "${productName} Setup ${version}.${ext}"
+  requestedExecutionLevel: asInvoker
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: Mini Hot Pot Shop
+  uninstallDisplayName: Mini Hot Pot Shop
+  installerIcon: ../build/icon.ico
+  uninstallerIcon: ../build/icon.ico
+  installerHeaderIcon: ../build/icon.ico
+  deleteAppDataOnUninstall: false
+  include: ../windows/installer.nsh
+  runAfterFinish: true
+  differentialPackage: true

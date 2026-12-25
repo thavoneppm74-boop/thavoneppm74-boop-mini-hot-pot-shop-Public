@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="lo">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini Hot Pot Shop — ຕັ້ງຄ່າການເຊື່ອມຕໍ່</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f8f9fa;
+        color: #0f172a;
+        font-family: 'Noto Sans Lao', 'Segoe UI', system-ui, sans-serif;
+        padding: 24px;
+        box-sizing: border-box;
+      }
+      .card {
+        width: 100%;
+        max-width: 520px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 28px;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+      }
+      h1 { margin: 0 0 8px; font-size: 20px; }
+      p { margin: 0 0 16px; font-size: 13px; color: #475569; line-height: 1.6; }
+      .reason {
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #991b1b;
+        border-radius: 10px;
+        padding: 10px 12px;
+        font-size: 12px;
+        margin-bottom: 16px;
+        word-break: break-word;
+      }
+      label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 6px; }
+      input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        font-size: 13px;
+        margin-bottom: 12px;
+      }
+      .row { display: flex; gap: 8px; flex-wrap: wrap; }
+      button {
+        padding: 10px 16px;
+        border-radius: 10px;
+        border: none;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .primary { background: #059669; color: #ffffff; }
+      .secondary { background: #0f172a; color: #ffffff; }
+      .ghost { background: #e2e8f0; color: #0f172a; }
+      .note { margin-top: 14px; font-size: 11px; color: #64748b; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Mini Hot Pot Shop — ຕັ້ງຄ່າການເຊື່ອມຕໍ່ Server</h1>
+      <p>
+        ໂປຣແກຣມ Desktop ຍັງບໍ່ສາມາດເຊື່ອມຕໍ່ Backend ໄດ້. ທ່ານສາມາດລອງເຊື່ອມຕໍ່ Local Server ໃໝ່ ຫຼື ໃສ່ URL ຂອງ Backend Server (HTTPS) ທີ່ເກັບ <code>GEMINI_API_KEY</code> ໄວ້ຢ່າງປອດໄພ.
+      </p>
+      <div id="reasonBox" class="reason" hidden></div>
+
+      <label for="backendInput">Backend Server URL (ປະວ່າງໄວ້ເພື່ອໃຊ້ Local Mode):</label>
+      <input
+        id="backendInput"
+        type="url"
+        placeholder="https://your-real-backend.example.com"
+      />
+
+      <div class="row">
+        <button id="saveBtn" class="primary" type="button">ບັນທຶກ ແລະ ເຊື່ອມຕໍ່</button>
+        <button id="localBtn" class="ghost" type="button">ໃຊ້ Local Mode</button>
+        <button id="retryBtn" class="secondary" type="button">ລອງໃໝ່</button>
+      </div>
+
+      <div id="statusText" class="note">
+        ໝາຍເຫດ: ແອັບ Desktop ບໍ່ໄດ້ຝັງ GEMINI_API_KEY ໄວ້ໃນຕົວຕິດຕັ້ງ. ຂໍ້ມູນ Firebase ແລະ Firestore ຂອງທ່ານປອດໄພ ແລະ ບໍ່ຖືກລຶບ.
+      </div>
+    </div>
+
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const reason = params.get('reason');
+      const initialUrl = params.get('backendUrl') || '';
+      const reasonBox = document.getElementById('reasonBox');
+      const input = document.getElementById('backendInput');
+      const statusText = document.getElementById('statusText');
+
+      input.value = initialUrl;
+      if (reason) {
+        reasonBox.textContent = reason;
+        reasonBox.hidden = false;
+      }
+
+      document.getElementById('saveBtn').addEventListener('click', async () => {
+        if (!window.desktopAPI) return;
+        statusText.textContent = 'ກຳລັງບັນທຶກ ແລະ ເຊື່ອມຕໍ່...';
+        try {
+          await window.desktopAPI.setBackendConfig(input.value.trim());
+        } catch (err) {
+          statusText.textContent = err && err.message ? err.message : 'ບັນທຶກບໍ່ສຳເລັດ';
+        }
+      });
+
+      document.getElementById('localBtn').addEventListener('click', async () => {
+        if (!window.desktopAPI) return;
+        input.value = '';
+        statusText.textContent = 'ກຳລັງເປີດ Local Mode...';
+        try {
+          await window.desktopAPI.setBackendConfig('');
+        } catch (err) {
+          statusText.textContent = err && err.message ? err.message : 'ເປີດ Local Mode ບໍ່ສຳເລັດ';
+        }
+      });
+
+      document.getElementById('retryBtn').addEventListener('click', async () => {
+        if (!window.desktopAPI) return;
+        statusText.textContent = 'ກຳລັງລອງເຊື່ອມຕໍ່ໃໝ່...';
+        await window.desktopAPI.retryConnect();
+      });
+    </script>
+  </body>
+</html>

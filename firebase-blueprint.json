@@ -1,0 +1,522 @@
+{
+  "entities": {
+    "ShopRoot": {
+      "title": "ShopRoot",
+      "description": "Root shop profile, settings, and cloud sync metadata owned by a verified Firebase user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "shopName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "assistantName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "assistantVoice": {
+          "type": "string",
+          "enum": ["Kore", "Zephyr", "Puck", "Charon"]
+        },
+        "assistantReplyLanguage": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "menuDisplayLanguage": {
+          "type": "string",
+          "maxLength": 8
+        },
+        "billDisplayLanguage": {
+          "type": "string",
+          "maxLength": 8
+        },
+        "voiceSpeakReply": {
+          "type": "boolean"
+        },
+        "voiceAssistantEnabled": {
+          "type": "boolean"
+        },
+        "autoQuotaSaver": {
+          "type": "boolean"
+        },
+        "defaultDiscountValue": {
+          "type": "number"
+        },
+        "menuCustomized": {
+          "type": "boolean"
+        },
+        "webhookSecret": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "licensePermanent": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "shopName", "assistantName", "updatedAt"]
+    },
+    "CategoryDoc": {
+      "title": "CategoryDoc",
+      "description": "Food or drink category synchronized under a shop.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "label", "updatedAt"]
+    },
+    "MenuItemDoc": {
+      "title": "MenuItemDoc",
+      "description": "Menu item definition. Large inline uploaded photos are stored compressed in /media.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "price": {
+          "type": "number"
+        },
+        "aliases": {
+          "type": "array",
+          "description": "Bounded voice recognition aliases (max 15)."
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "name", "category", "price", "aliases", "updatedAt"]
+    },
+    "MediaAssetDoc": {
+      "title": "MediaAssetDoc",
+      "description": "Compressed image thumbnail (menu photo, shop logo, or bank QR image) strictly bounded under 100KB for fast cross-Publish persistence.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["menu_image", "shop_logo", "qr_image"]
+        },
+        "targetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "dataUrl": {
+          "type": "string",
+          "minLength": 24,
+          "maxLength": 100000,
+          "pattern": "^data:image/(jpeg|png|webp);base64,"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "kind", "targetId", "dataUrl", "updatedAt"]
+    },
+    "VoiceCommandDoc": {
+      "title": "VoiceCommandDoc",
+      "description": "Owner-taught or learned voice assistant phrase reply persisted across deployments.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "trigger": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "replyLao": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "source": {
+          "type": "string",
+          "enum": ["owner", "learned"]
+        },
+        "hits": {
+          "type": "number"
+        },
+        "createdAtIso": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "lastUsedAtIso": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "trigger", "replyLao", "source", "hits", "updatedAt"]
+    },
+    "QrProfileDoc": {
+      "title": "QrProfileDoc",
+      "description": "Owner bank QR profile metadata (QR image stored in /media).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "bank": {
+          "type": "string",
+          "enum": ["BCEL", "LDB", "JDB", "OTHER"]
+        },
+        "accountName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "accountNumber": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "bank", "accountName", "accountNumber", "updatedAt"]
+    },
+    "TableDoc": {
+      "title": "TableDoc",
+      "description": "Shop table summary status and custom label.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "itemCount": {
+          "type": "number"
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "label", "itemCount", "totalAmount", "updatedAt"]
+    },
+    "ReceiptDoc": {
+      "title": "ReceiptDoc",
+      "description": "Completed POS sales receipt ledger entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "receiptNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "tableId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "tableLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "itemSummary": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["CASH", "TRANSFER", "SPLIT"]
+        },
+        "cashAmount": {
+          "type": "number"
+        },
+        "transferAmount": {
+          "type": "number"
+        },
+        "debtAmount": {
+          "type": "number"
+        },
+        "subtotalAmount": {
+          "type": "number"
+        },
+        "discountAmount": {
+          "type": "number"
+        },
+        "prepaidAmount": {
+          "type": "number"
+        },
+        "customerName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "receiptKind": {
+          "type": "string",
+          "enum": ["TABLE_BILL", "DEBT_PAYMENT", "SPONSOR_PAYMENT", "MANUAL"]
+        },
+        "bank": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "referenceId": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "paidAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "receiptNumber",
+        "tableId",
+        "tableLabel",
+        "itemSummary",
+        "totalAmount",
+        "paymentMethod",
+        "paidAt",
+        "updatedAt"
+      ]
+    },
+    "DebtDoc": {
+      "title": "DebtDoc",
+      "description": "Private customer credit/debt ledger record restricted strictly to the shop owner.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "debtNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "tableId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "tableLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "itemSummary": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["unpaid", "paid"]
+        },
+        "createdAtIso": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "paidAtIso": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "paymentMethod": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "debtNumber",
+        "tableId",
+        "tableLabel",
+        "customerName",
+        "itemSummary",
+        "totalAmount",
+        "status",
+        "createdAtIso",
+        "updatedAt"
+      ]
+    },
+    "ShopSnapshotDoc": {
+      "title": "ShopSnapshotDoc",
+      "description": "Compact aggregated KPI summary document for fast cross-device verification.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "shopName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "menuCount": {
+          "type": "number"
+        },
+        "receiptCount": {
+          "type": "number"
+        },
+        "debtCount": {
+          "type": "number"
+        },
+        "voiceCommandCount": {
+          "type": "number"
+        },
+        "mediaCount": {
+          "type": "number"
+        },
+        "totalSalesLak": {
+          "type": "number"
+        },
+        "cashSalesLak": {
+          "type": "number"
+        },
+        "transferSalesLak": {
+          "type": "number"
+        },
+        "unpaidDebtLak": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "shopName",
+        "menuCount",
+        "receiptCount",
+        "debtCount",
+        "totalSalesLak",
+        "unpaidDebtLak",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/shops/{ownerUid}": {
+      "schema": { "$ref": "#/entities/ShopRoot" },
+      "description": "Owner-scoped root shop document and settings."
+    },
+    "/shops/{ownerUid}/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/CategoryDoc" },
+      "description": "Shop menu categories."
+    },
+    "/shops/{ownerUid}/menu/{menuId}": {
+      "schema": { "$ref": "#/entities/MenuItemDoc" },
+      "description": "Shop menu items."
+    },
+    "/shops/{ownerUid}/media/{mediaId}": {
+      "schema": { "$ref": "#/entities/MediaAssetDoc" },
+      "description": "Compressed custom menu images, shop logo, and QR bank images."
+    },
+    "/shops/{ownerUid}/voiceCommands/{commandId}": {
+      "schema": { "$ref": "#/entities/VoiceCommandDoc" },
+      "description": "Owner-taught and learned voice assistant phrase replies."
+    },
+    "/shops/{ownerUid}/qrProfiles/{bankId}": {
+      "schema": { "$ref": "#/entities/QrProfileDoc" },
+      "description": "Owner bank QR profile metadata."
+    },
+    "/shops/{ownerUid}/tables/{tableId}": {
+      "schema": { "$ref": "#/entities/TableDoc" },
+      "description": "Shop table summary records and custom labels."
+    },
+    "/shops/{ownerUid}/receipts/{receiptId}": {
+      "schema": { "$ref": "#/entities/ReceiptDoc" },
+      "description": "Paid sales receipts."
+    },
+    "/shops/{ownerUid}/debts/{debtId}": {
+      "schema": { "$ref": "#/entities/DebtDoc" },
+      "description": "Customer credit/debt records restricted to shop owner."
+    },
+    "/shops/{ownerUid}/snapshots/{snapshotId}": {
+      "schema": { "$ref": "#/entities/ShopSnapshotDoc" },
+      "description": "Aggregated cloud backup summary snapshot."
+    }
+  }
+}
